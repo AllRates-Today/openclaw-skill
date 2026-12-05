@@ -1,6 +1,6 @@
 # AllRatesToday skill for OpenClaw
 
-Exchange rates your [OpenClaw](https://github.com/openclaw/openclaw) agent fetches instead of remembers: the ECB daily reference table, the official tables of 141 central banks and 68 tax and customs authorities, and (with a key) live mid-market rates for 160+ currencies.
+Exchange rates your [OpenClaw](https://github.com/openclaw/openclaw) agent fetches instead of remembers: the ECB daily reference table, the official tables of 141 central banks and 68 [tax and customs authorities](https://allratestoday.com/tax-authority-rates-api/), and (with a key) live mid-market rates for 160+ currencies.
 
 ```bash
 openclaw skills install allratestoday
