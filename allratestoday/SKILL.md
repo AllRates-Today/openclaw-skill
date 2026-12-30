@@ -1,6 +1,6 @@
 ---
 name: allratestoday
-description: "Exchange rates and currency conversion ('convert 200 USD to EUR', 'GBP/JPY rate'), plus the official rate a named central bank or tax authority published (ECB, HMRC, RBI, SAMA, 120 more) for invoices, VAT, customs or audit. Fetches with web_fetch, curl fallback. Keyless; API key optional for live mid-market rates."
+description: "Exchange rates and currency conversion ('convert 200 USD to EUR', 'GBP/JPY rate'), plus the official rate a named central bank or tax authority published (ECB, HMRC, RBI, SAMA, 120 more) for invoices, VAT, customs or audit. Fetches with web_fetch, curl fallback. A free API key is needed for live mid-market rates, tax and customs sources and some central banks."
 homepage: https://allratestoday.com/docs/
 license: MIT
 metadata:
@@ -88,6 +88,7 @@ Institution table (`/api/open/central-bank/{code}`):
 
 - Each row means `1 base = value quote`. Direction varies by institution: some quote home currency per foreign unit (SAMA, Bank of Korea), others foreign units per home unit (RBNZ, Bank of England). Read `base` and `quote`, never assume.
 - Several rows for one pair differ by `type`. Prefer `reference`, then `middle` or `mid`, then `official`; use the mean of `buy` and `sell` only when nothing else exists.
+- `401` means the institution needs a free API key (all tax and customs sources, and some central banks such as `rbi`): send the same `Authorization: Bearer` header to this URL.
 - `stale: true` means the institution has not published a fresh table; report the `rate_date` it carries instead of presenting it as today's.
 - To cross two foreign currencies, divide the two rows against the home currency.
 

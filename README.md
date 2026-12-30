@@ -12,7 +12,7 @@ openclaw skills install allratestoday
 
 - **Never answer a rate from memory.** Every rate in a model's training data is stale; the skill makes the agent fetch and quote the publication date.
 - **Latest table for any base currency**, keyless: `GET https://allratestoday.com/api/open/latest/{BASE}`, the European Central Bank reference table re-based server-side, about 30 currencies, updated each ECB business day.
-- **Official table of a named institution**, keyless: `GET https://allratestoday.com/api/open/central-bank/{code}` for `ecb`, `hmrc`, `rbi`, `sama`, `cbuae`, `boj`, `cbr`, `tcmb`, `bok`, `rbnz` and [120 more](https://allratestoday.com/central-bank-rates-api/institutions/). The skill explains row direction (`1 base = value quote`), rate types (`reference` before `middle` before `buy`/`sell`) and the `stale` flag.
+- **Official table of a named institution** (many central banks answer without a key; tax and customs sources and some central banks need a free one): `GET https://allratestoday.com/api/open/central-bank/{code}` for `ecb`, `hmrc`, `rbi`, `sama`, `cbuae`, `boj`, `cbr`, `tcmb`, `bok`, `rbnz` and [120 more](https://allratestoday.com/central-bank-rates-api/institutions/). The skill explains row direction (`1 base = value quote`), rate types (`reference` before `middle` before `buy`/`sell`) and the `stale` flag.
 - **Market vs official.** Tax, VAT, customs and audit work needs the rate the named authority published, not the market rate. The two routinely differ by a percent or more.
 - **web_fetch first, curl fallback**, following OpenClaw's own skill conventions.
 
