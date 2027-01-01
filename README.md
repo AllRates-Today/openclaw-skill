@@ -92,3 +92,5 @@ clawhub skill publish ./allratestoday --version 1.0.1
 ## 📜 License
 
 MIT
+
+<sub>AllRatesToday is a trading name of ALLRATESTODAY LIMITED, registered in England and Wales, company number 17660007.</sub>
